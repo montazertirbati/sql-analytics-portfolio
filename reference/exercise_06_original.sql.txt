@@ -1,0 +1,8 @@
+
+
+SELECT ProductCode
+FROM ProductVariants
+WHERE IsActive = 1 
+GROUP BY ProductCode
+HAVING COUNT(*) = SUM(CASE WHEN BusinessType = 'MarketPlace' THEN 1 ELSE 0 END);
+

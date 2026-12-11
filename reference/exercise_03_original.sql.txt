@@ -1,0 +1,69 @@
+SELECT 
+    ii.OrderID, 
+    i.ContactName
+FROM NORTHWND.dbo.Orders ii 
+LEFT JOIN NORTHWND.dbo.Customers i
+    ON i.CustomerID = ii.CustomerID
+GO
+
+
+SELECT 
+    ii.OrderID, 
+    i.ContactName
+FROM NORTHWND.dbo.Orders ii 
+Right JOIN NORTHWND.dbo.Customers i
+    ON i.CustomerID = ii.CustomerID
+GO
+
+SELECT 
+
+   i.ContactName
+FROM NORTHWND.dbo.Customers i 
+LEFT JOIN NORTHWND.dbo.Orders ii 
+    ON i.CustomerID = ii.CustomerID
+WHERE ii.OrderID IS NULL;
+go
+
+SELECT 
+   ii.ProductName,
+   i.CategoryName
+FROM NORTHWND.dbo.Products ii 
+LEFT JOIN  NORTHWND.dbo.Categories i
+    ON i.CategoryID = ii.CategoryID
+go
+
+SELECT 
+   ii.ProductName,
+   iii.CompanyName,
+   i.CategoryName
+FROM NORTHWND.dbo.Products ii 
+LEFT JOIN  NORTHWND.dbo.Categories i
+    ON i.CategoryID = ii.CategoryID
+LEFT JOIN  NORTHWND.dbo.Suppliers iii
+    ON ii.SupplierID = iii.SupplierID
+go
+
+SELECT 
+   ii.ProductName,
+   i.CategoryName
+FROM NORTHWND.dbo.Products ii 
+LEFT JOIN  NORTHWND.dbo.Categories i
+    ON i.CategoryID = ii.CategoryID
+WHERE i.CategoryName IS NULL;
+go
+
+SELECT 
+   i.OrderID,
+   ii.ProductID,
+   ii.ProductName
+
+FROM NORTHWND.dbo.[Order Details] i 
+INNER JOIN  NORTHWND.dbo.Products ii
+    ON i.ProductID = ii.ProductID
+ORDER BY i.OrderID
+go
+
+
+
+
+

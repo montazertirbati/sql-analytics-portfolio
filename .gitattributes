@@ -1,0 +1,4 @@
+*.sql text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+reference/*_original.sql.txt -text

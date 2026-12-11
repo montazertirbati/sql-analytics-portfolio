@@ -1,0 +1,38 @@
+SELECT 
+    CAST(inv.Date AS DATE) AS SaleDate,
+    it.Code AS ProductCode,
+    it.Title AS ProductName,
+    u.Title AS UnitTitle,
+    ed.IntegerColumn3 AS UnitWeight,
+    st.Title AS SaleTypeTitle,
+    inv.Number AS InvoiceNumber,
+    inv.CustomerRealName,
+    usr.Name_En AS SellerName,
+
+    SUM(ii.Quantity) AS TotalQuantity,
+    SUM(ii.Quantity * ii.Price) AS TotalAmount,
+    SUM(ii.Quantity * ISNULL(ed.IntegerColumn3, 0)) AS TotalWeight
+
+FROM SLS.Invoice inv
+JOIN SLS.InvoiceItem ii ON inv.InvoiceId = ii.InvoiceRef
+JOIN INV.Item it ON ii.ItemRef = it.ItemID
+LEFT JOIN INV.Unit u ON it.UnitRef = u.UnitID
+LEFT JOIN SLS.SaleType st ON inv.SaleTypeRef = st.SaleTypeId
+LEFT JOIN FMK.[User] usr ON inv.Creator = usr.UserID
+LEFT JOIN FMK.ExtraData ed 
+       ON ed.EntityRef = it.ItemID
+      AND ed.EntityTypeName = 'SG.Inventory.ItemManagement.Common.DsItem'
+
+GROUP BY 
+    CAST(inv.Date AS DATE),
+    it.Code,
+    it.Title,
+    u.Title,
+    ed.IntegerColumn3,
+    st.Title,
+    inv.Number,
+    inv.CustomerRealName,
+    usr.Name_En
+
+ORDER BY 
+    SaleDate, ProductCode;

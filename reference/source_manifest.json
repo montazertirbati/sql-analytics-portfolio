@@ -1,0 +1,51 @@
+[
+  {
+    "exercise": 1,
+    "original_filename": "ex1-sql_vajihemontazertorbati.sql",
+    "reference_file": "reference/exercise_01_original.sql.txt",
+    "sha256": "797e58ce52a2a0ef67a9bcdb2082091c7a9ac7930a2be8f7e733997fb5467c1e",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 2,
+    "original_filename": "ex2-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_02_original.sql.txt",
+    "sha256": "143b20959f7b7f9d7796c897b2224556ae981898c7858af3202d48688afba797",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 3,
+    "original_filename": "ex3-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_03_original.sql.txt",
+    "sha256": "eba1d1007945f934cedac23f0c32c824a3140b9e8c462ed8e9f82f752503d568",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 4,
+    "original_filename": "ex4-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_04_original.sql.txt",
+    "sha256": "ebc48d8f858ee72aab5a67b8631c8b200bfee2fa8c4b36f7e9ee8dfdee860e5f",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 5,
+    "original_filename": "ex5-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_05_original.sql.txt",
+    "sha256": "b2120d9bdbcb10192daa69f409328f76336883a438a916a8c2eef6bd16fc4c7f",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 6,
+    "original_filename": "ex6-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_06_original.sql.txt",
+    "sha256": "9990dcfd46683c4953dc2f9d5f7b2da2bcc7b3b2bccd26f78e9f8ce9ddcad518",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  },
+  {
+    "exercise": 7,
+    "original_filename": "ex7-sql_vajihemontazertorbati..sql",
+    "reference_file": "reference/exercise_07_original.sql.txt",
+    "sha256": "52f54112210d7bfb7dcdf2bae9ca1236c9136602cca762961dc2a44c2e870074",
+    "encoding": "UTF-8/ASCII except exercise 5 (Windows-1256)"
+  }
+]

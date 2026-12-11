@@ -1,0 +1,46 @@
+SELECT
+  i.ItemID,
+  i.Title,
+  i.IsActive
+FROM INV.Item i
+where i.Title LIKE N'Õ·Ê«%'
+GO
+
+SELECT
+  ii.InvoiceItemID,
+  ii.InvoiceRef
+  
+FROM INV.Item i
+right join SLS.InvoiceItem ii
+on i.ItemID=ii.ItemRef
+where i.Title LIKE N'Õ·Ê«%'
+GO
+
+SELECT
+  ii.InvoiceItemID,
+  ii.InvoiceRef
+FROM SLS.InvoiceItem ii
+WHERE ii.ItemRef IN (
+  SELECT i.ItemID
+  FROM INV.Item i
+  WHERE i.Title LIKE N'Õ·Ê«%'
+)
+GO
+SELECT i.ItemID, i.Title
+FROM INV.Item i
+left JOIN SLS.InvoiceItem ii ON i.ItemID = ii.ItemRef
+WHERE ii.ItemRef IS NULL
+GO
+
+SELECT i.ItemID, i.Title
+FROM INV.Item i
+WHERE i.ItemID NOT IN (
+    SELECT ii.ItemRef
+    FROM SLS.InvoiceItem ii
+    WHERE ii.ItemRef IS NOT NULL
+)
+GO
+
+
+
+

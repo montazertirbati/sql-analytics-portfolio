@@ -1,0 +1,58 @@
+USE Hospital
+GO
+SELECT *
+FROM Hospital.dbo.patients as i
+GO
+
+SELECT 
+  i.first_name,
+  i.last_name,
+  i.gender
+FROM Hospital.dbo.patients as i
+where i.gender='M'
+GO
+
+SELECT
+  i.first_name,
+  i.last_name
+FROM Hospital.dbo.patients as i
+WHERE i.allergies IS NULL;
+GO
+
+SELECT first_name
+FROM patients
+WHERE first_name LIKE 'C%';
+GO
+
+UPDATE patients
+SET allergies = 'NKA'
+WHERE allergies IS NULL;
+GO
+
+SELECT
+  i.first_name,
+  i.last_name
+FROM Hospital.dbo.patients as i
+WHERE i.weight between 100 and 120 
+GO
+
+SELECT first_name + ' ' + last_name AS full_name
+FROM patients;
+GO
+
+
+SELECT count(i.first_name)
+  
+FROM Hospital.dbo.patients as i
+WHERE YEAR(i.birth_date)=2010 
+GO
+
+SELECT *
+FROM Hospital.dbo.patients as i
+WHERE i.patient_id IN (1, 45, 534, 879, 1000)
+GO
+
+SELECT first_name, last_name, birth_date
+FROM Hospital.dbo.patients as i
+WHERE i.height > 160 AND i.weight > 70
+GO

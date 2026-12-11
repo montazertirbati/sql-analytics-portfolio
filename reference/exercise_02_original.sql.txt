@@ -1,0 +1,28 @@
+USE sepidar01
+GO
+SELECT DISTINCT(i.SaleTypeRef) as 'saleid'
+FROM sepidar01.SLS.Invoice as i
+GO
+
+SELECT COUNT(*) AS value_Count
+FROM sepidar01.SLS.Invoice AS i
+GROUP BY i.SaleTypeRef;
+
+SELECT i.SaleTypeRef, COUNT(*) AS 'value_Count'
+FROM sepidar01.SLS.Invoice as i
+GROUP BY i.SaleTypeRef
+GO
+
+
+SELECT 
+    i.SaleTypeRef as 'saleid', 
+    COUNT(*) AS 'value_Count',
+    CAST(COUNT(*) AS FLOAT) / (SELECT COUNT(*) FROM SLS.Invoice) * 100 AS 'valu_fraction'
+FROM sepidar01.SLS.Invoice as i
+GROUP BY i.SaleTypeRef
+ORDER BY valu_fraction DESC;
+GO
+
+
+
+

@@ -1,0 +1,37 @@
+SELECT
+  i.CustomerRealName
+ ,COUNT(DISTINCT i.InvoiceId) as 'Num'
+FROM SLS.Invoice i
+GROUP BY   i.CustomerRealName
+GO
+
+SELECT
+  i.CustomerRealName
+ ,COUNT(DISTINCT i.InvoiceId) as 'Num'
+ ,(SELECT COUNT(DISTINCT InvoiceId) FROM SLS.Invoice) AS TotalOrders
+FROM SLS.Invoice i
+GROUP BY   i.CustomerRealName
+
+GO
+
+SELECT
+  i.CustomerRealName
+ ,COUNT(DISTINCT i.InvoiceId) as 'Num'
+ ,max(CAST(i.Date AS DATE)) as Maxorders
+ ,min(CAST(i.Date AS DATE)) as Minorders
+FROM SLS.Invoice i
+GROUP BY   i.CustomerRealName
+
+GO
+
+
+SELECT
+  i.CustomerRealName
+ ,COUNT(DISTINCT i.InvoiceId) as 'Num'
+ ,(select max(CAST(i.Date AS DATE)) FROM SLS.Invoice i) as Maxorders
+ ,(select min(CAST(i.Date AS DATE)) FROM SLS.Invoice i) as Minorders
+FROM SLS.Invoice i
+GROUP BY   i.CustomerRealName
+GO
+
+
